@@ -1,0 +1,132 @@
+{
+  "pytest_assertion": {
+    "category": "test_failure",
+    "must_mention": [
+      "discount",
+      "test_total_with_discount"
+    ]
+  },
+  "pip_version_not_found": {
+    "category": "dependency_install",
+    "must_mention": [
+      "requests",
+      "9.9.9"
+    ]
+  },
+  "pytest_missing_module": {
+    "category": "dependency_install",
+    "must_mention": [
+      "yaml",
+      "pyyaml"
+    ]
+  },
+  "npm_eresolve": {
+    "category": "dependency_install",
+    "must_mention": [
+      "react",
+      "peer"
+    ]
+  },
+  "maven_cannot_find_symbol": {
+    "category": "build_compile",
+    "must_mention": [
+      "OrderService",
+      "reserveStock"
+    ]
+  },
+  "typescript_error": {
+    "category": "build_compile",
+    "must_mention": [
+      "tokens",
+      "Message"
+    ]
+  },
+  "ruff_lint": {
+    "category": "lint_or_format",
+    "must_mention": [
+      "F401",
+      "os"
+    ]
+  },
+  "docker_copy_failed": {
+    "category": "docker_build",
+    "must_mention": [
+      "requirements.txt",
+      "COPY"
+    ]
+  },
+  "github_token_permission": {
+    "category": "permission_auth",
+    "must_mention": [
+      "pull-requests",
+      "permissions"
+    ]
+  },
+  "node_heap_oom": {
+    "category": "out_of_memory",
+    "must_mention": [
+      "max-old-space-size",
+      "heap"
+    ]
+  },
+  "workflow_bad_action": {
+    "category": "workflow_config",
+    "must_mention": [
+      "setup-pythn",
+      "setup-python"
+    ]
+  },
+  "npm_network_reset": {
+    "category": "network_flaky",
+    "must_mention": [
+      "ECONNRESET",
+      "retry"
+    ]
+  },
+  "jest_failure_with_secret": {
+    "category": "test_failure",
+    "must_mention": [
+      "formatPrice",
+      "$1,000.00"
+    ]
+  },
+  "job_timeout": {
+    "category": "timeout_or_cancel",
+    "must_mention": [
+      "timeout-minutes",
+      "integration"
+    ]
+  },
+  "holdout_go_checksum": {
+    "category": "dependency_install",
+    "must_mention": [
+      "checksum",
+      "go.sum"
+    ],
+    "holdout": true
+  },
+  "holdout_pnpm_lockfile": {
+    "category": "dependency_install",
+    "must_mention": [
+      "pnpm-lock.yaml",
+      "pnpm install"
+    ],
+    "holdout": true
+  },
+  "holdout_rust_panic": {
+    "category": "test_failure",
+    "must_mention": [
+      "parse_price",
+      "src/lib.rs"
+    ],
+    "holdout": true
+  },
+  "holdout_spring_no_db": {
+    "category": "test_failure",
+    "must_mention": [
+      "postgres",
+      "services"
+    ],
+    "holdout": true
+  }
+}

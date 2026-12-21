@@ -1,0 +1,10 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run actions/github-script@v7
+2026-12-21T22:05:03.1007919Z with:
+2026-12-21T22:05:06.1015838Z   script: github.rest.issues.createComment({...})
+2026-12-21T22:05:09.1023757Z   github-token: ***
+2026-12-21T22:05:12.1031676Z ##[endgroup]
+2026-12-21T22:05:15.1039595Z [31mRequestError [HttpError]: Resource not accessible by integration[0m
+2026-12-21T22:05:18.1047514Z     at /home/runner/work/_actions/actions/github-script/v7/dist/index.js:9537:21
+2026-12-21T22:05:21.1055433Z   status: 403,
+2026-12-21T22:05:24.1063352Z   url: 'https://api.github.com/repos/naveen64221/shop/issues/12/comments',
+2026-12-21T22:05:27.1071271Z ##[error]Unhandled error: HttpError: Resource not accessible by integration

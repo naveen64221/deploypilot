@@ -1,0 +1,20 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run actions/checkout@v4
+2026-12-21T22:05:03.1007919Z Syncing repository: naveen64221/shop
+2026-12-21T22:05:06.1015838Z ##[endgroup]
+2026-12-21T22:05:09.1023757Z ##[group]Run actions/setup-python@v5
+2026-12-21T22:05:12.1031676Z Successfully set up CPython (3.12.8)
+2026-12-21T22:05:15.1039595Z ##[endgroup]
+2026-12-21T22:05:18.1047514Z ##[group]Run pytest -q
+2026-12-21T22:05:21.1055433Z ==================================== ERRORS ====================================
+2026-12-21T22:05:24.1063352Z ____________________ ERROR collecting tests/test_config.py _____________________
+2026-12-21T22:05:27.1071271Z ImportError while importing test module '/home/runner/work/shop/shop/tests/test_config.py'.
+2026-12-21T22:05:30.1079190Z tests/test_config.py:1: in <module>
+2026-12-21T22:05:33.1087109Z     from app.config import load
+2026-12-21T22:05:36.1095028Z app/config.py:3: in <module>
+2026-12-21T22:05:39.1102947Z     import yaml
+2026-12-21T22:05:42.1110866Z [31mE   ModuleNotFoundError: No module named 'yaml'[0m
+2026-12-21T22:05:45.1118785Z =========================== short test summary info ============================
+2026-12-21T22:05:48.1126704Z ERROR tests/test_config.py
+2026-12-21T22:05:51.1134623Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+2026-12-21T22:05:54.1142542Z 1 error in 0.31s
+2026-12-21T22:05:57.1150461Z ##[error]Process completed with exit code 2.

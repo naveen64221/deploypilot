@@ -1,0 +1,12 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run actions/checkout@v4
+2026-12-21T22:05:03.1007919Z Syncing repository: naveen64221/shop
+2026-12-21T22:05:06.1015838Z ##[endgroup]
+2026-12-21T22:05:09.1023757Z ##[group]Run actions/setup-python@v5
+2026-12-21T22:05:12.1031676Z Successfully set up CPython (3.12.8)
+2026-12-21T22:05:15.1039595Z ##[endgroup]
+2026-12-21T22:05:18.1047514Z ##[group]Run pip install -r requirements.txt
+2026-12-21T22:05:21.1055433Z Collecting fastapi==0.115.0
+2026-12-21T22:05:24.1063352Z   Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+2026-12-21T22:05:27.1071271Z [31mERROR: Could not find a version that satisfies the requirement requests==9.9.9 (from versions: 2.31.0, 2.32.0, 2.32.3)[0m
+2026-12-21T22:05:30.1079190Z [31mERROR: No matching distribution found for requests==9.9.9[0m
+2026-12-21T22:05:33.1087109Z ##[error]Process completed with exit code 1.

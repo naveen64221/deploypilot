@@ -1,0 +1,17 @@
+2026-12-21T23:00:00.1000000Z ##[group]Run cargo test
+2026-12-21T23:00:03.1007919Z    Compiling shop v0.1.0 (/home/runner/work/shop/shop)
+2026-12-21T23:00:06.1015838Z running 4 tests
+2026-12-21T23:00:09.1023757Z test tests::parse_price ... FAILED
+2026-12-21T23:00:12.1031676Z test tests::total ... ok
+2026-12-21T23:00:15.1039595Z 
+2026-12-21T23:00:18.1047514Z failures:
+2026-12-21T23:00:21.1055433Z 
+2026-12-21T23:00:24.1063352Z ---- tests::parse_price stdout ----
+2026-12-21T23:00:27.1071271Z thread 'tests::parse_price' panicked at src/lib.rs:42:9:
+2026-12-21T23:00:30.1079190Z assertion `left == right` failed
+2026-12-21T23:00:33.1087109Z   left: 1999
+2026-12-21T23:00:36.1095028Z  right: 19990
+2026-12-21T23:00:39.1102947Z 
+2026-12-21T23:00:42.1110866Z test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
+2026-12-21T23:00:45.1118785Z error: test failed, to rerun pass `--lib`
+2026-12-21T23:00:48.1126704Z ##[error]Process completed with exit code 101.

@@ -1,0 +1,10 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run npm run build
+2026-12-21T22:05:03.1007919Z > vite build
+2026-12-21T22:05:06.1015838Z vite v6.0.7 building for production...
+2026-12-21T22:05:09.1023757Z transforming (2841) src/charts/index.ts
+2026-12-21T22:05:12.1031676Z <--- Last few GCs --->
+2026-12-21T22:05:15.1039595Z [2315:0x5d1c000]    81222 ms: Mark-Compact 2041.6 (2083.2) -> 2039.1 (2084.0) MB
+2026-12-21T22:05:18.1047514Z [31mFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory[0m
+2026-12-21T22:05:21.1055433Z  1: 0xb8ced1 node::OOMErrorHandler()
+2026-12-21T22:05:24.1063352Z Aborted (core dumped)
+2026-12-21T22:05:27.1071271Z ##[error]Process completed with exit code 134.

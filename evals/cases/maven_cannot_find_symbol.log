@@ -1,0 +1,13 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run mvn -B verify
+2026-12-21T22:05:03.1007919Z [INFO] Scanning for projects...
+2026-12-21T22:05:06.1015838Z [INFO] Building flashcart 0.0.1-SNAPSHOT
+2026-12-21T22:05:09.1023757Z [INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ flashcart ---
+2026-12-21T22:05:12.1031676Z [INFO] Compiling 21 source files with javac [debug release 21] to target/classes
+2026-12-21T22:05:15.1039595Z [31m[ERROR] COMPILATION ERROR : [0m
+2026-12-21T22:05:18.1047514Z [31m[ERROR] /home/runner/work/flashcart/flashcart/src/main/java/com/naveen/flashcart/order/OrderService.java:[42,30] cannot find symbol[0m
+2026-12-21T22:05:21.1055433Z   symbol:   method reserveStock(java.lang.Long,int)
+2026-12-21T22:05:24.1063352Z   location: variable stockService of type com.naveen.flashcart.stock.StockService
+2026-12-21T22:05:27.1071271Z [INFO] 1 error
+2026-12-21T22:05:30.1079190Z [INFO] BUILD FAILURE
+2026-12-21T22:05:33.1087109Z [31m[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project flashcart: Compilation failure[0m
+2026-12-21T22:05:36.1095028Z ##[error]Process completed with exit code 1.

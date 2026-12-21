@@ -1,0 +1,8 @@
+2026-12-21T23:00:00.1000000Z ##[group]Run mvn -B test
+2026-12-21T23:00:03.1007919Z [INFO] Running com.naveen.flashcart.order.OrderServiceIT
+2026-12-21T23:00:06.1015838Z 2026-12-21 23:01:02 WARN  o.h.e.j.e.i.JdbcEnvironmentInitiator - HHH000342: Could not obtain connection to query metadata
+2026-12-21T23:00:09.1023757Z org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+2026-12-21T23:00:12.1031676Z java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@4f9a]
+2026-12-21T23:00:15.1039595Z [ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0, Time elapsed: 3.2 s <<< FAILURE! -- in com.naveen.flashcart.order.OrderServiceIT
+2026-12-21T23:00:18.1047514Z [INFO] BUILD FAILURE
+2026-12-21T23:00:21.1055433Z ##[error]Process completed with exit code 1.

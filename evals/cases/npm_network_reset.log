@@ -1,0 +1,8 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run npm ci
+2026-12-21T22:05:03.1007919Z npm WARN deprecated inflight@1.0.6: This module is not supported
+2026-12-21T22:05:06.1015838Z npm ERR! code ECONNRESET
+2026-12-21T22:05:09.1023757Z npm ERR! syscall read
+2026-12-21T22:05:12.1031676Z npm ERR! errno ECONNRESET
+2026-12-21T22:05:15.1039595Z npm ERR! network request to https://registry.npmjs.org/vite/-/vite-6.0.7.tgz failed, reason: read ECONNRESET
+2026-12-21T22:05:18.1047514Z npm ERR! network This is a problem related to network connectivity.
+2026-12-21T22:05:21.1055433Z ##[error]Process completed with exit code 1.

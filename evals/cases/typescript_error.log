@@ -1,0 +1,7 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run npm run build
+2026-12-21T22:05:03.1007919Z > frontend@0.1.0 build
+2026-12-21T22:05:06.1015838Z > tsc -b && vite build
+2026-12-21T22:05:09.1023757Z 
+2026-12-21T22:05:12.1031676Z src/App.tsx(57,22): [31merror TS2339[0m: Property 'tokens' does not exist on type 'Message'.
+2026-12-21T22:05:15.1039595Z   Property 'tokens' does not exist on type '{ role: "user"; text: string; }'.
+2026-12-21T22:05:18.1047514Z ##[error]Process completed with exit code 2.

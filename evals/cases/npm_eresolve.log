@@ -1,0 +1,14 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run npm ci
+2026-12-21T22:05:03.1007919Z npm ERR! code ERESOLVE
+2026-12-21T22:05:06.1015838Z npm ERR! ERESOLVE could not resolve
+2026-12-21T22:05:09.1023757Z npm ERR!
+2026-12-21T22:05:12.1031676Z npm ERR! While resolving: react-datepicker@7.5.0
+2026-12-21T22:05:15.1039595Z npm ERR! Found: react@19.0.0
+2026-12-21T22:05:18.1047514Z npm ERR! node_modules/react
+2026-12-21T22:05:21.1055433Z npm ERR!   react@"^19.0.0" from the root project
+2026-12-21T22:05:24.1063352Z npm ERR!
+2026-12-21T22:05:27.1071271Z npm ERR! Could not resolve dependency:
+2026-12-21T22:05:30.1079190Z npm ERR! peer react@"^16.9.0 || ^17 || ^18" from react-datepicker@7.5.0
+2026-12-21T22:05:33.1087109Z npm ERR! Fix the upstream dependency conflict, or retry
+2026-12-21T22:05:36.1095028Z npm ERR! this command with --force or --legacy-peer-deps
+2026-12-21T22:05:39.1102947Z ##[error]Process completed with exit code 1.

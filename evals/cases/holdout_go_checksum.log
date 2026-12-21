@@ -1,0 +1,9 @@
+2026-12-21T23:00:00.1000000Z ##[group]Run go build ./...
+2026-12-21T23:00:03.1007919Z go: downloading github.com/gorilla/mux v1.8.1
+2026-12-21T23:00:06.1015838Z verifying github.com/gorilla/mux@v1.8.1: checksum mismatch
+2026-12-21T23:00:09.1023757Z 	downloaded: h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=
+2026-12-21T23:00:12.1031676Z 	go.sum:     h1:7tjBhaMKlNnI0Kh1kS9yYyK3iKjGw2Z0RqR8TQZy3aQ=
+2026-12-21T23:00:15.1039595Z 
+2026-12-21T23:00:18.1047514Z SECURITY ERROR
+2026-12-21T23:00:21.1055433Z This download does NOT match an earlier download recorded in go.sum.
+2026-12-21T23:00:24.1063352Z ##[error]Process completed with exit code 1.

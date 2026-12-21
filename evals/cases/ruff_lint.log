@@ -1,0 +1,12 @@
+2026-12-21T22:05:00.1000000Z ##[group]Run actions/checkout@v4
+2026-12-21T22:05:03.1007919Z Syncing repository: naveen64221/shop
+2026-12-21T22:05:06.1015838Z ##[endgroup]
+2026-12-21T22:05:09.1023757Z ##[group]Run actions/setup-python@v5
+2026-12-21T22:05:12.1031676Z Successfully set up CPython (3.12.8)
+2026-12-21T22:05:15.1039595Z ##[endgroup]
+2026-12-21T22:05:18.1047514Z ##[group]Run ruff check .
+2026-12-21T22:05:21.1055433Z app/main.py:1:8: F401 [*] `os` imported but unused
+2026-12-21T22:05:24.1063352Z app/rag.py:14:5: F841 Local variable `chunks` is assigned to but never used
+2026-12-21T22:05:27.1071271Z Found 2 errors.
+2026-12-21T22:05:30.1079190Z [*] 1 fixable with the `--fix` option.
+2026-12-21T22:05:33.1087109Z ##[error]Process completed with exit code 1.
