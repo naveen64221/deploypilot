@@ -20,4 +20,4 @@ class Cart:
 
     def total(self) -> float:
         subtotal = sum(price * quantity for _, price, quantity in self.items)
-        return round(subtotal * (1 - self.discount), 2)
+        return round(subtotal * (1 + self.discount), 2)
