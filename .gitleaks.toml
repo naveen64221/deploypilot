@@ -1,0 +1,7 @@
+# The eval logs contain FAKE secrets on purpose, to test that DeployPilot redacts them.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake secrets used by redaction tests"
+paths = ['''evals/cases/.*\.log''', '''tests/test_logs\.py''']
