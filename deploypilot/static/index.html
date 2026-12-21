@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeployPilot</title>
+<style>
+  :root { --bg:#0f1720; --panel:#16212c; --line:#26384a; --text:#e6edf3; --muted:#8ba0b4;
+          --accent:#4fb3a9; --red:#f2777a; --amber:#f0b45b; --green:#6cc788; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:22px 32px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.2px; }
+  header span { color:var(--muted); font-size:14px; }
+  main { display:grid; grid-template-columns: 1fr 1fr; gap:20px; padding:20px 32px 40px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin:0 0 12px; }
+  textarea { width:100%; height:420px; background:#0b1118; color:var(--text); border:1px solid var(--line);
+             border-radius:8px; padding:12px; font:12.5px/1.45 ui-monospace, Consolas, monospace; resize:vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+  button { background:var(--accent); color:#06201d; border:0; border-radius:7px; padding:9px 16px; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); font-weight:500; padding:6px 10px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  label { color:var(--muted); font-size:14px; display:flex; gap:6px; align-items:center; }
+  .empty { color:var(--muted); }
+  .tag { display:inline-block; padding:2px 9px; border-radius:20px; background:#21364a; font:12.5px ui-monospace, monospace; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:12px; color:var(--muted); font-size:14px; }
+  .conf { font-weight:700; }
+  .cause { font-size:16px; margin:4px 0 14px; }
+  pre { background:#0b1118; border:1px solid var(--line); border-radius:8px; padding:10px 12px; overflow:auto;
+        font:12.5px/1.45 ui-monospace, Consolas, monospace; white-space:pre-wrap; word-break:break-word; }
+  ol { padding-left:20px; margin:6px 0 14px; }
+  .error { color:var(--red); }
+  footer { color:var(--muted); font-size:12.5px; padding:0 32px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 DeployPilot</h1>
+  <span>Paste a failed CI log. An AI agent finds the root cause and the fix.</span>
+</header>
+<main>
+  <section>
+    <h2>CI log</h2>
+    <textarea id="log" placeholder="Paste the log of a failed GitHub Actions job here..."></textarea>
+    <div class="row" id="samples"><span class="empty" style="font-size:13px">Samples:</span></div>
+    <div class="row">
+      <button id="go">Diagnose</button>
+      <label><input type="checkbox" id="llm" checked> Use Claude agent</label>
+    </div>
+  </section>
+  <section>
+    <h2>Diagnosis</h2>
+    <div id="out" class="empty">Results appear here.</div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+fetch("/health").then(r => r.json()).then(h => {
+  $("foot").textContent = `v${h.version} · ${h.llm ? "AI on (" + h.model + ")" : "no API key: rule-based mode"}`;
+  if (!h.llm) { $("llm").checked = false; $("llm").disabled = true; }
+});
+
+fetch("/api/samples").then(r => r.json()).then(names => names.forEach(n => {
+  const b = document.createElement("button");
+  b.className = "ghost"; b.textContent = n.replace(/_/g, " ");
+  b.onclick = () => fetch("/api/samples/" + n).then(r => r.json()).then(s => { $("log").value = s.log; });
+  $("samples").appendChild(b);
+}));
+
+$("go").onclick = async () => {
+  const log = $("log").value.trim();
+  if (!log) return;
+  $("go").disabled = true;
+  $("out").innerHTML = '<span class="empty">Investigating…</span>';
+  try {
+    const r = await fetch("/api/analyze", { method:"POST", headers:{"Content-Type":"application/json"},
+                                            body: JSON.stringify({ log, use_llm: $("llm").checked }) });
+    if (!r.ok) throw new Error(await r.text());
+    render(await r.json());
+  } catch (e) {
+    $("out").innerHTML = `<span class="error">${esc(e.message)}</span>`;
+  } finally { $("go").disabled = false; }
+};
+
+function render(d) {
+  const color = d.confidence >= .75 ? "var(--green)" : d.confidence >= .45 ? "var(--amber)" : "var(--red)";
+  const engine = d.source === "llm" ? `Claude agent · ${d.tool_calls} tool calls · ${(d.input_tokens + d.output_tokens).toLocaleString()} tokens` : "rule-based";
+  let html = `<div class="meta"><span class="tag">${esc(d.category)}</span>
+    <span class="conf" style="color:${color}">${Math.round(d.confidence * 100)}% confident</span><span>${esc(engine)}</span></div>
+    <div class="cause">${esc(d.root_cause)}</div>`;
+  if (d.evidence?.length) html += `<h2>Evidence</h2><pre>${d.evidence.map(esc).join("\n")}</pre>`;
+  if (d.fix_steps?.length) html += `<h2>How to fix</h2><ol>${d.fix_steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  if (d.files_to_change?.length) html += `<h2>Files</h2><p>${d.files_to_change.map(f => `<span class="tag">${esc(f)}</span>`).join(" ")}</p>`;
+  if (d.patch) html += `<h2>Suggested patch</h2><pre>${esc(d.patch)}</pre>`;
+  $("out").innerHTML = html;
+}
+</script>
+</body>
+</html>
