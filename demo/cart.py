@@ -1,8 +1,4 @@
-"""A tiny shopping cart, used to demo DeployPilot.
-
-To see DeployPilot in action, break this on a branch (for example change
-`1 - self.discount` to `1 + self.discount`), open a pull request, and let CI fail.
-"""
+"""A tiny shopping cart, used to demo DeployPilot (see the README)."""
 
 
 class Cart:

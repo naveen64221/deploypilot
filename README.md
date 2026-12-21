@@ -11,26 +11,11 @@ When a GitHub Actions run fails, DeployPilot reads the failed job's log, investi
 (searches the log, opens the workflow and source files at the failing commit), and comments on the
 pull request with the root cause, the evidence lines, the fix and a suggested patch.
 
-```
-## 🤖 DeployPilot: why this run failed (naveen64221/deploypilot · CI #14)
+![DeployPilot comment on a failed pull request](docs/images/pr-comment.png)
 
-Category: `test_failure` · Confidence: 🟢 92% · Job: test
-
-Root cause: Cart.total() adds the discount instead of subtracting it (1 + discount),
-so test_total_with_discount gets 44.0 instead of 36.0.
-
-Evidence from the log
-  E       assert 44.0 == 36.0
-  FAILED demo/test_cart.py::test_total_with_discount - assert 44.0 == 36.0
-
-How to fix
-  1. In demo/cart.py, change (1 + self.discount) back to (1 - self.discount).
-
-Suggested patch
-  -        return round(subtotal * (1 + self.discount), 2)
-  +        return round(subtotal * (1 - self.discount), 2)
-```
-<sub>Example comment. Exact wording varies per run.</sub>
+<sub>A real comment from [PR #1](https://github.com/naveen64221/deploypilot/pull/1): a one-character bug
+(`1 - discount` changed to `1 + discount`). The agent read `demo/cart.py`, found line 23, explained the
+math (40.0 with 10% off should be 36.0, not 44.0) and suggested the patch: 2 tool calls, about 7,500 tokens.</sub>
 
 ## How it works
 
@@ -127,8 +112,8 @@ Docker: `docker build -t deploypilot . && docker run -p 8000:8000 -e ANTHROPIC_A
 is named `CI`, and add an `ANTHROPIC_API_KEY` repository secret. When CI fails, DeployPilot comments
 on the pull request (or the commit).
 
-**Try it here.** On a new branch, change `1 - self.discount` to `1 + self.discount` in `demo/cart.py`
-and open a pull request. CI fails and DeployPilot comments the cause and the fix.
+**Try it here.** On a new branch, put a small bug in `demo/cart.py` (for example flip the sign in
+`total()`), and open a pull request. CI fails and DeployPilot comments the cause and the fix.
 
 **Webhook (many repos).** Run the API somewhere public, add a GitHub webhook for "Workflow runs"
 pointing to `/webhook/github` with a secret, and set `GITHUB_TOKEN` and `GITHUB_WEBHOOK_SECRET`.
