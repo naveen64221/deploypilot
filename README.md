@@ -106,6 +106,10 @@ python evals/run_evals.py --llm                                 # evaluate the a
 
 Docker: `docker build -t deploypilot . && docker run -p 8000:8000 -e ANTHROPIC_API_KEY deploypilot`
 
+**Web page:** paste any CI log and get a diagnosis.
+
+![DeployPilot web page](docs/images/web-ui.png)
+
 ## Use it on your repos
 
 **GitHub Action (simplest).** Copy `.github/workflows/deploypilot.yml` into a repo whose main workflow
